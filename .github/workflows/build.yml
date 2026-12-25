@@ -1,4 +1,4 @@
-name: Build APK v1.1
+name: Build APK v2.0
 
 on:
   push:
@@ -14,8 +14,13 @@ jobs:
 
       - name: Unzip project
         run: |
+          rm -rf build_src
           mkdir -p build_src
-          unzip -o CoZigaCoach-v1.1.zip -d build_src
+          unzip -o CoZigaCoach-v2.0.zip -d build_src
+
+      - name: Fetch latest Pikafish ARM64 + NNUE
+        working-directory: build_src
+        run: bash scripts/fetch_pikafish.sh
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -35,5 +40,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: CoZigaCoach-v1.1-debug
+          name: CoZigaCoach-v2.0-debug
           path: build_src/app/build/outputs/apk/debug/app-debug.apk
